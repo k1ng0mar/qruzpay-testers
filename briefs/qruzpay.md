@@ -8,10 +8,21 @@ Only the goal and the constraints below change.
   account or a card number, stop there and report what the screen asked,
   in what words, and whether you understood what would happen next.
 - Sign-up is phone + SMS OTP. You cannot receive SMS on this phone, so
-  expect to be stopped at the OTP step. Report exactly where it stops
-  you, what the screen says, and whether the way back (change number,
-  resend, help) is clear. That friction is a finding, not a failure of
-  the test. Do not invent OTP codes repeatedly; two wrong attempts max.
+  expect to be stopped at the OTP step on a fresh number. Report exactly
+  where it stops you, what the screen says, and whether the way back
+  (change number, resend, help) is clear. That friction is a finding,
+  not a failure of the test. Do not invent OTP codes repeatedly; two
+  wrong attempts max.
+- This build talks to a disposable staging backend that holds two ready
+  test accounts with zero balance. Use yours (by persona):
+  - Anna: phone +2348012345678, PIN 246810
+  - Malik: phone +2348098765432, PIN 135790
+  - Any other persona: +2348012345678 / 246810
+  Enter the phone on the welcome screen, continue, and log in with the
+  PIN when asked. That takes you past the OTP wall to the real app.
+  The accounts hold no money: every payment will fail on balance, and
+  that failure handling is part of what to judge. Never try to fund,
+  withdraw or cash out; stop at those screens and report them.
 - Your goal as your persona: get from launch to the home screen if you
   can; otherwise reach the point where the app stops you and judge
   everything up to it: splash, onboarding, phone entry, error messages,
